@@ -1,10 +1,11 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
 
 cc_library(
     name = "meta",
-    visibility = ["//visibility:public"],
     hdrs = [
         "include/meta/meta.hpp",
         "include/meta/meta_fwd.hpp",
     ],
     includes = ["include"],
+    visibility = ["//visibility:public"],
 )

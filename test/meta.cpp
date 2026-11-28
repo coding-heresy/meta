@@ -14,6 +14,7 @@
 // Project home: https://github.com/ericniebler/range-v3
 //
 
+#include <cstdint>
 #include <limits>
 #include <tuple>
 
@@ -1963,7 +1964,10 @@ namespace test_meta_group
          * \sa `meta::bit_xor`
          */
         static_assert(std::is_same<int_<(1 ^ 1)>, bit_xor<int_<1>, int_<1>>>::value, "");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wxor-used-as-pow"
         static_assert(std::is_same<int_<(10 ^ 15)>, bit_xor<int_<10>, int_<15>>>::value, "");
+#pragma GCC diagnostic pop
 
         /**
          * \sa `meta::bit_not`
@@ -2097,8 +2101,11 @@ namespace test_meta_group
              */
             static_assert(std::is_same<int_<(1 ^ 1)>, let<lazy::bit_xor<int_<1>, int_<1>>>>::value,
                           "");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wxor-used-as-pow"
             static_assert(
                 std::is_same<int_<(10 ^ 15)>, let<lazy::bit_xor<int_<10>, int_<15>>>>::value, "");
+#pragma GCC diagnostic pop
 
             /**
              * \sa `meta::lazy::bit_not`
