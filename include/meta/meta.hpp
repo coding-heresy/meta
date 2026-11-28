@@ -3135,6 +3135,8 @@ namespace meta
     /// \cond
     namespace detail
     {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wchanges-meaning"
         template <typename Fn>
         struct partition_
         {
@@ -3162,6 +3164,7 @@ namespace meta
             template <typename State, typename A>
             using invoke = _t<impl<State, A>>;
         };
+#pragma GCC diagnostic pop
     } // namespace detail
     /// \endcond
 
